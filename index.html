@@ -1,80 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday My PA 🎉</title>
 
-<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
-
 body {
   margin: 0;
   font-family: 'Fredoka', sans-serif;
-  background: linear-gradient(180deg, #ff3b3b, #ff6b6b);
+  background: linear-gradient(135deg, #b11226, #e63946);
+  color: #1a1a1a;
   overflow: hidden;
 }
 
+/* Slides */
 .slide {
   display: none;
   height: 100vh;
   width: 100vw;
+  padding: 20px;
+  box-sizing: border-box;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
   text-align: center;
-  padding: 20px;
 }
 
 .slide.active {
   display: flex;
+  animation: fade 0.8s ease;
 }
 
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Card */
 .card {
   background: white;
-  border-radius: 24px;
-  padding: 24px;
+  border-radius: 22px;
+  padding: 26px;
   max-width: 420px;
-  width: 100%;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
 }
 
-.btn {
+.card h1 {
+  color: #b11226;
+  margin-bottom: 14px;
+}
+
+.card p {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Buttons */
+button {
   margin-top: 20px;
-  background: #ff3b3b;
-  color: white;
   padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 700;
   border-radius: 999px;
-  font-size: 1.1rem;
   border: none;
   cursor: pointer;
+  background: #b11226;
+  color: white;
 }
 
-.balloons {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  z-index: 0;
-}
-
+/* Balloons */
 .balloon {
-  position: absolute;
+  position: fixed;
   bottom: -100px;
-  font-size: 2.5rem;
-  animation: floatUp linear infinite;
-  opacity: 0.8;
+  font-size: 40px;
+  animation: float 10s linear infinite;
 }
 
-@keyframes floatUp {
+@keyframes float {
   to {
     transform: translateY(-120vh);
+    opacity: 0;
   }
 }
 
-.content {
-  position: relative;
-  z-index: 2;
+/* Confetti */
+.confetti {
+  position: fixed;
+  top: -10px;
+  font-size: 24px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
 }
 </style>
 </head>
@@ -83,98 +108,97 @@ body {
 
 <audio id="song" src="yahweh-sabaoth.mp3"></audio>
 
-<!-- BALLOONS -->
-<div class="balloons" id="balloons"></div>
-
 <!-- SLIDE 1 -->
-<div class="slide active">
-  <div class="content card">
-    <h1 class="text-3xl text-red-600 mb-3">🎉 Hello My PA 🎉</h1>
-    <p class="text-gray-700">
-      I made something special just for you  
-      because today is a very special day 💖
+<div class="slide active" id="slide1">
+  <div class="card">
+    <h1>🎂 Happy 10th Birthday 🎂</h1>
+    <p>
+      Today is a very special day, because the smartest,
+      happiest, and most amazing girl just turned TEN!
+      I made this little website just for you 🤍
     </p>
-    <button class="btn" onclick="start()">Open 🎁</button>
+    <button onclick="start()">Open 🎉</button>
   </div>
 </div>
 
 <!-- SLIDE 2 -->
-<div class="slide">
-  <div class="content card">
-    <h2 class="text-2xl text-red-600 mb-3">Happy 10th Birthday 🎂</h2>
-    <p class="text-gray-700">
-      You are officially TEN today!  
-      Smart, joyful, funny, and full of life.
-      I’m so proud of you 🤍
+<div class="slide" id="slide2">
+  <div class="card">
+    <h1>Meet My PA 😎</h1>
+    <p>
+      You are my Personal Assistant — my PA —
+      always sharp, always alert, always ready.
+      You’re smart beyond your age and you never
+      miss anything. Honestly, I don’t know how I’d
+      survive without you running things sometimes 😄
     </p>
-    <button class="btn" onclick="next()">Next ➡️</button>
+    <button onclick="next('slide3')">Next ➡️</button>
   </div>
 </div>
 
 <!-- SLIDE 3 -->
-<div class="slide">
-  <div class="content card">
-    <h2 class="text-2xl text-red-600 mb-3">My Personal Assistant 😄</h2>
-    <p class="text-gray-700">
-      You are my favourite PA in the whole world.
-      Always smart, always helping, always asking clever questions.
-      You’re going to do amazing things ✨
+<div class="slide" id="slide3">
+  <div class="card">
+    <h1>My Jovial Star ✨</h1>
+    <p>
+      You are full of joy, laughter, and light.
+      Your smile changes the mood of every room,
+      and your energy makes everything brighter.
+      Being around you feels like happiness itself.
+      You’re not just fun — you’re special.
     </p>
-    <button class="btn" onclick="next()">Next ➡️</button>
+    <button onclick="next('slide4')">Next ➡️</button>
   </div>
 </div>
 
 <!-- SLIDE 4 -->
-<div class="slide">
-  <div class="content card">
-    <h2 class="text-2xl text-red-600 mb-3">I Love You So Much ❤️</h2>
-    <p class="text-gray-700">
-      Never forget how special you are.
-      You are loved more than you know,
-      today and always 🤍
+<div class="slide" id="slide4">
+  <div class="card">
+    <h1>We Love You ❤️</h1>
+    <p>
+      May you continue to grow in wisdom, kindness,
+      confidence, and strength. May God protect you,
+      guide you, and fill your days with joy.
+      Happy Birthday to the best PA ever 🎈
     </p>
-    <button class="btn" onclick="next()">Finish 🎉</button>
-  </div>
-</div>
-
-<!-- SLIDE 5 -->
-<div class="slide">
-  <div class="content card">
-    <h1 class="text-3xl text-red-600 mb-3">🎈 HAPPY BIRTHDAY 🎈</h1>
-    <p class="text-gray-700 text-lg">
-      Enjoy your day, my superstar 🌟
-    </p>
+    <button onclick="celebrate()">Celebrate 🎊</button>
   </div>
 </div>
 
 <script>
-let current = 0;
-const slides = document.querySelectorAll('.slide');
-
 function start() {
   document.getElementById('song').play();
-  next();
+  next('slide2');
 }
 
-function next() {
-  slides[current].classList.remove('active');
-  current++;
-  slides[current].classList.add('active');
+function next(id) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
 }
 
-function createBalloons() {
-  const container = document.getElementById('balloons');
-  const emojis = ['🎈','🎈','🎈','❤️','🎉'];
-  for (let i = 0; i < 20; i++) {
-    const b = document.createElement('div');
-    b.className = 'balloon';
-    b.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
-    b.style.left = Math.random()*100 + 'vw';
-    b.style.animationDuration = (5 + Math.random()*5) + 's';
-    container.appendChild(b);
+/* Balloons */
+setInterval(() => {
+  const b = document.createElement('div');
+  b.className = 'balloon';
+  b.textContent = '🎈';
+  b.style.left = Math.random() * 100 + 'vw';
+  b.style.animationDuration = (8 + Math.random()*5) + 's';
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 12000);
+}, 800);
+
+/* Confetti */
+function celebrate() {
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.textContent = ['🎉','🎊','✨','❤️','🎂'][Math.floor(Math.random()*5)];
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.animationDuration = (2 + Math.random()*3) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
   }
 }
-createBalloons();
 </script>
 
 </body>
